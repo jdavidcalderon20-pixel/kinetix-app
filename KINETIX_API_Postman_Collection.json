@@ -1,0 +1,322 @@
+{
+  "info": {
+    "_postman_id": "kinetix-api-collection-adso",
+    "name": "KINETIX REST API - Evidencia GA4-220501096-AA1-EV01",
+    "description": "Colección completa de pruebas para la API REST del proyecto KINETIX (Autenticación, Usuarios, Productos/Servicios y Ejercicios)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "🔐 1. Autenticación",
+      "item": [
+        {
+          "name": "Login Coach / Admin (POST)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"alex@kinetix.com\",\n  \"password\": \"12345678\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/auth/login",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Verificar Perfil de Usuario (GET)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer kntx_token_ejemplo"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/auth/me",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "auth", "me"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "👥 2. Usuarios CRUD",
+      "item": [
+        {
+          "name": "Obtener Todos los Usuarios (GET)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/users",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "users"]
+            }
+          }
+        },
+        {
+          "name": "Obtener Usuario por ID (GET)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/users/usr-002",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "users", "usr-002"]
+            }
+          }
+        },
+        {
+          "name": "Crear Nuevo Usuario / Atleta (POST)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Laura Fernández\",\n  \"email\": \"laura.f@kinetix.com\",\n  \"password\": \"12345678\",\n  \"role\": \"client\",\n  \"status\": \"active\",\n  \"plan\": \"Pro Performance\",\n  \"phone\": \"+573112223344\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/users",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "users"]
+            }
+          }
+        },
+        {
+          "name": "Actualizar Datos de Usuario (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Carlos Rodríguez Actualizado\",\n  \"status\": \"active\",\n  \"plan\": \"Elite Prep\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/users/usr-002",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "users", "usr-002"]
+            }
+          }
+        },
+        {
+          "name": "Eliminar Usuario (DELETE)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/users/usr-004",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "users", "usr-004"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🛍️ 3. Productos y Servicios CRUD",
+      "item": [
+        {
+          "name": "Obtener Todos los Servicios (GET)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/services",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "services"]
+            }
+          }
+        },
+        {
+          "name": "Obtener Servicio por ID (GET)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/services/srv-001",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "services", "srv-001"]
+            }
+          }
+        },
+        {
+          "name": "Crear Nuevo Plan / Servicio (POST)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Plan Semestral VIP\",\n  \"type\": \"Membresía Semestral\",\n  \"price\": 220.00,\n  \"period\": \"180 Días\",\n  \"description\": \"Acceso total 24/7 con nutricionista y lockers incluidos.\",\n  \"status\": \"activo\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/services",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "services"]
+            }
+          }
+        },
+        {
+          "name": "Actualizar Servicio (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": 49.99,\n  \"description\": \"Pro Performance con acceso libre a sauna.\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/services/srv-001",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "services", "srv-001"]
+            }
+          }
+        },
+        {
+          "name": "Eliminar Servicio (DELETE)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/services/srv-003",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "services", "srv-003"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🏋️ 4. Ejercicios CRUD",
+      "item": [
+        {
+          "name": "Obtener Todos los Ejercicios (GET)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/exercises",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "exercises"]
+            }
+          }
+        },
+        {
+          "name": "Crear Nuevo Ejercicio (POST)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Peso Muerto Convencional\",\n  \"muscle\": \"back\",\n  \"desc\": \"Ejercicio básico de fuerza para toda la cadena posterior.\",\n  \"level\": \"Avanzado\",\n  \"tags\": \"• BARRA • FUERZA\",\n  \"category\": \"ESPALDA\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/exercises",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "exercises"]
+            }
+          }
+        },
+        {
+          "name": "Actualizar Ejercicio (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"desc\": \"Press de banca plano ajustado para agarre medio.\",\n  \"level\": \"Avanzado\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/exercises/ex-001",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "exercises", "ex-001"]
+            }
+          }
+        },
+        {
+          "name": "Eliminar Ejercicio (DELETE)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/exercises/ex-004",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "exercises", "ex-004"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

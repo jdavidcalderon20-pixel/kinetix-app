@@ -1,0 +1,25 @@
+{
+  "name": "kinetix-app",
+  "version": "1.0.0",
+  "description": "Proyecto KINETIX - Aplicación Web Funcional, Gestión de Gimnasios y API REST",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "build": "node -e \"console.log('KINETIX MVP listo para despliegue estatico')\"",
+    "test": "node test.js",
+    "test:api": "node test_api.js",
+    "test:app": "node test_full_app.js"
+  },
+  "keywords": [
+    "kinetix",
+    "gimnasio",
+    "pwa",
+    "api-rest",
+    "crud",
+    "sena",
+    "desarrollo-de-software"
+  ],
+  "author": "Mariana Montoya López - Técnico en Desarrollo de Software SENA",
+  "license": "ISC"
+}

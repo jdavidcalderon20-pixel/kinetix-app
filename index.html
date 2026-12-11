@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KINETIX - Gestión de Gimnasio</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230b0d0f'/%3E%3Cpath d='M15 15 H40 V27 H27 V40 H15 Z M15 85 H40 V73 H27 V60 H15 Z M48 20 L20 50 L48 80 L36 80 L12 50 L36 20 Z M72 15 L32 50 L72 85 L85 85 L45 50 L85 15 Z' fill='%23ef4444'/%3E%3C/svg%3E">
+    
+    <!-- Fuentes e Iconos -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+    
+    <!-- Estilos de la aplicación -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="dark" class="auth-locked">
+
+    <!-- PANTALLA DE ACCESO INDEPENDIENTE (AUTH GATE) -->
+    <section id="auth-screen" class="auth-gate" aria-label="Inicio de sesión KINETIX">
+        <div class="login-container auth-gate-card">
+            <article class="dashboard-card login-card">
+                <div class="login-brand">
+                    <svg class="brand-k-logo" viewBox="0 0 100 100" width="44" height="44" aria-label="Logo KINETIX">
+                        <path d="M15 15 H40 V27 H27 V40 H15 Z"/>
+                        <path d="M15 85 H40 V73 H27 V60 H15 Z"/>
+                        <path d="M48 20 L20 50 L48 80 L36 80 L12 50 L36 20 Z"/>
+                        <path d="M72 15 L32 50 L72 85 L85 85 L45 50 L85 15 Z"/>
+                    </svg>
+                    <h2>KINETIX</h2>
+                </div>
+
+                <form id="form-login-app" class="login-form">
+                    <div class="form-field">
+                        <label for="login-email">CORREO ELECTRÓNICO</label>
+                        <input type="email" id="login-email" placeholder="correo@kinetix.com" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="login-pass">CONTRASEÑA</label>
+                        <input type="password" id="login-pass" placeholder="Ingresa tu contraseña" required>
+                    </div>
+
+                    <button type="submit" class="btn-red full-width" id="btn-submit-login">
+                        <span class="material-icons-outlined">login</span>
+                        <span>INICIAR SESIÓN</span>
+                    </button>
+                </form>
+
+                <div class="demo-login-shortcuts">
+                    <p class="sub-info" style="text-align:center; margin-bottom:0.25rem;">Accesos rápidos para demostración:</p>
+                    <div class="form-grid-2">
+                        <button type="button" class="btn-action-outline full-width" id="btn-quick-admin">Demo Admin</button>
+                        <button type="button" class="btn-action-outline full-width" id="btn-quick-client">Demo Atleta</button>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- LAYOUT PRINCIPAL CON BARRA LATERAL -->
+    <div class="app-layout" id="app-shell">
+
+        <!-- BARRA LATERAL IZQUIERDA (SIDEBAR) -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="brand-logo">
+                    <!-- Logo Geométrico K de KINETIX -->
+                    <svg class="brand-k-logo" viewBox="0 0 100 100" aria-label="Logo KINETIX">
+                        <path d="M15 15 H40 V27 H27 V40 H15 Z"/>
+                        <path d="M15 85 H40 V73 H27 V60 H15 Z"/>
+                        <path d="M48 20 L20 50 L48 80 L36 80 L12 50 L36 20 Z"/>
+                        <path d="M72 15 L32 50 L72 85 L85 85 L45 50 L85 15 Z"/>
+                    </svg>
+                    <span class="brand-name">KINETIX</span>
+                </div>
+            </div>
+
+            <!-- Navegación vertical de módulos -->
+            <nav class="sidebar-nav" aria-label="Navegación principal">
+                <ul class="nav-list">
+                    <li data-roles="admin">
+                        <button class="nav-item active" id="btn-nav-inicio" data-screen="screen-inicio">
+                            <span class="material-icons-outlined">grid_view</span>
+                            <span>Inicio</span>
+                        </button>
+                    </li>
+                    <li data-roles="admin">
+                        <button class="nav-item" id="btn-nav-servicios" data-screen="screen-servicios">
+                            <span class="material-icons-outlined">card_membership</span>
+                            <span>Servicios</span>
+                        </button>
+                    </li>
+                    <li data-roles="client">
+                        <button class="nav-item" id="btn-nav-atletas" data-screen="screen-atletas">
+                            <span class="material-icons-outlined">directions_run</span>
+                            <span>Mi Entrenamiento</span>
+                        </button>
+                    </li>
+                    <li data-roles="admin,client">
+                        <button class="nav-item" id="btn-nav-rutinas" data-screen="screen-rutinas">
+                            <span class="material-icons-outlined">alt_route</span>
+                            <span>Rutinas</span>
+                        </button>
+                    </li>
+                    <li data-roles="admin,client">
+                        <button class="nav-item" id="btn-nav-ejercicios" data-screen="screen-ejercicios">
+                            <span class="material-icons-outlined">fitness_center</span>
+                            <span>Ejercicios</span>
+                        </button>
+                    </li>
+                    <li data-roles="client">
+                        <button class="nav-item" id="btn-nav-biometria" data-screen="screen-biometria">
+                            <span class="material-icons-outlined">show_chart</span>
+                            <span>Biometría</span>
+                        </button>
+                    </li>
+                    <li data-roles="admin,client">
+                        <button class="nav-item" id="btn-nav-config" data-screen="screen-config">
+                            <span class="material-icons-outlined">settings</span>
+                            <span>Configuración</span>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Cierre de sesión -->
+            <div class="sidebar-footer">
+                <button class="nav-item nav-logout-btn" id="btn-logout" type="button">
+                    <span class="material-icons-outlined">logout</span>
+                    <span>Cerrar Sesión</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- ÁREA CONTENEDORA PRINCIPAL (DERECHA) -->
+        <div class="main-wrapper">
+
+            <!-- ENCABEZADO SUPERIOR (TOPBAR) -->
+            <header class="topbar">
+                <div class="topbar-title-section">
+                    <h1 id="page-title">Dashboard</h1>
+                </div>
+
+                <div class="topbar-actions">
+                    <!-- Botón para alternar Modo Oscuro / Modo Claro -->
+                    <div class="theme-toggle-bar">
+                        <button id="btn-theme-toggle" class="icon-action-btn" title="Cambiar a Modo Claro" aria-label="Cambiar entre modo claro y modo oscuro">
+                            <span class="material-icons-outlined" id="icon-theme">light_mode</span>
+                        </button>
+                    </div>
+
+                    <div class="topbar-divider"></div>
+
+                    <!-- Notificaciones y Perfil -->
+                    <button class="icon-action-btn notification-btn" id="btn-topbar-notifications" title="Notificaciones">
+                        <span class="material-icons-outlined">notifications</span>
+                        <span class="notification-dot"></span>
+                    </button>
+                    <button class="icon-action-btn" id="btn-topbar-search" title="Buscar">
+                        <span class="material-icons-outlined">search</span>
+                    </button>
+
+                    <div class="user-profile-badge" id="user-badge" role="button" tabindex="0" title="Cambiar sesión / cuenta" style="cursor: pointer;">
+                        <div class="user-avatar">
+                            <span class="material-icons-outlined">account_circle</span>
+                        </div>
+                        <div class="user-info">
+                            <strong class="user-name">Coach Alex</strong>
+                            <span class="user-role">ADMIN</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- CONTENIDO DE LAS PANTALLAS -->
+            <main id="main-content" class="content-area">
+
+                <!-- 1. PANTALLA INICIO (DASHBOARD GENERAL / GESTIÓN DE USUARIOS CRUD) -->
+                <section id="screen-inicio" class="content-panel active">
+                    <div class="panel-header">
+                        <div>
+                            <h2>Gestión de Usuarios y Resumen</h2>
+                            <p class="section-desc">Métricas de rendimiento, administración de usuarios y cobros en tiempo real.</p>
+                        </div>
+                        <div class="panel-header-buttons">
+                            <button class="btn-action-outline" id="btn-open-user-modal">
+                                <span class="material-icons-outlined">person_add</span>
+                                <span>Nuevo Usuario</span>
+                            </button>
+                            <button class="btn-red" id="btn-open-payment-modal">
+                                <span class="material-icons-outlined">add_circle_outline</span>
+                                <span>Registrar Pago</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Grilla de Tarjetas KPI -->
+                    <div class="kpi-grid">
+                        <article class="kpi-card">
+                            <div class="kpi-top">
+                                <span class="kpi-title">INGRESOS TOTALES</span>
+                                <span class="material-icons-outlined kpi-icon">account_balance_wallet</span>
+                            </div>
+                            <strong class="kpi-val" id="kpi-ingresos-val">$ 4.850.000 COP</strong>
+                            <div class="kpi-footer">
+                                <span class="trend-text positive">↗ +12.5% vs mes anterior</span>
+                                <div class="mini-chart-line">
+                                    <svg viewBox="0 0 100 25" class="sparkline">
+                                        <path d="M0,20 Q25,18 50,10 T100,5" fill="none" stroke="#ef4444" stroke-width="3"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="kpi-card">
+                            <div class="kpi-top">
+                                <span class="kpi-title">USUARIOS REGISTRADOS</span>
+                                <span class="material-icons-outlined kpi-icon">group_add</span>
+                            </div>
+                            <strong class="kpi-val" id="kpi-usuarios-val">4</strong>
+                            <div class="kpi-footer">
+                                <span class="sub-info" id="kpi-usuarios-sub">● Activos en sistema</span>
+                                <div class="mini-bar-chart">
+                                    <span class="bar" style="height:40%"></span>
+                                    <span class="bar" style="height:65%"></span>
+                                    <span class="bar active" style="height:100%"></span>
+                                    <span class="bar" style="height:50%"></span>
+                                    <span class="bar" style="height:70%"></span>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="kpi-card">
+                            <div class="kpi-top">
+                                <span class="kpi-title">MEMBRESÍAS POR VENCER</span>
+                                <span class="material-icons-outlined kpi-icon warning-icon">warning_amber</span>
+                            </div>
+                            <strong class="kpi-val" id="kpi-vencer-val">1</strong>
+                            <div class="kpi-footer">
+                                <span class="sub-info warning-text">! Requiere seguimiento</span>
+                                <div class="avatar-stack">
+                                    <span class="stack-avatar">CR</span>
+                                    <span class="stack-avatar">MG</span>
+                                    <span class="stack-avatar">JP</span>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Tabla de Usuarios y Membresías (CRUD Dinámico Conectado a la API) -->
+                    <article class="dashboard-card">
+                        <div class="card-top-bar">
+                            <h3>Gestión de Usuarios y Atletas</h3>
+                            <div class="search-filter-group">
+                                <div class="search-box">
+                                    <span class="material-icons-outlined search-icon">search</span>
+                                    <input type="text" placeholder="Buscar usuario por nombre o correo..." id="input-search-table">
+                                </div>
+                                <select id="select-user-role-filter" class="dark-select">
+                                    <option value="all">Todos los Roles</option>
+                                    <option value="client">Atletas / Clientes</option>
+                                    <option value="admin">Coaches / Admins</option>
+                                </select>
+                                <button class="icon-filter-btn" id="btn-reload-users" title="Recargar Usuarios">
+                                    <span class="material-icons-outlined">refresh</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="kinetix-table">
+                                <thead>
+                                    <tr>
+                                        <th>USUARIO / ATLETA</th>
+                                        <th>PLAN / ROL</th>
+                                        <th>ESTADO</th>
+                                        <th>CONTACTO</th>
+                                        <th>ACCIONES CRUD</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="table-body-payments">
+                                    <!-- Renderizado dinámicamente desde GET /api/users -->
+                                    <tr>
+                                        <td colspan="5" style="text-align: center; color: var(--text-secondary); padding: 2rem;">
+                                            Cargando usuarios desde la API REST...
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- 2. PANTALLA SERVICIOS Y MEMBRESÍAS (CRUD COMPLETO CONECTADO A LA API) -->
+                <section id="screen-servicios" class="content-panel">
+                    <div class="panel-header">
+                        <div>
+                            <h2>Gestión de Planes y Servicios</h2>
+                            <p class="section-desc">Administra el catálogo comercial de membresías y servicios en tiempo real.</p>
+                        </div>
+                        <button class="btn-red" id="btn-open-service-modal">
+                            <span class="material-icons-outlined">add_circle_outline</span>
+                            <span>Nuevo Servicio</span>
+                        </button>
+                    </div>
+
+                    <div class="card-top-bar" style="margin-bottom: 1.5rem;">
+                        <div class="search-filter-group">
+                            <div class="search-box">
+                                <span class="material-icons-outlined search-icon">search</span>
+                                <input type="text" placeholder="Buscar planes o servicios..." id="input-search-services">
+                            </div>
+                            <button class="icon-filter-btn" id="btn-reload-services" title="Recargar Servicios">
+                                <span class="material-icons-outlined">refresh</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="services-grid-container" class="cards-grid-3">
+                        <!-- Renderizado dinámico desde GET /api/services -->
+                        <div style="grid-column: 1/-1; text-align: center; color: var(--text-secondary); padding: 2rem;">
+                            Cargando servicios desde la API REST...
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. PANTALLA ATLETAS (PWA CLIENTE) -->
+                <section id="screen-atletas" class="content-panel">
+                    <div class="pwa-center-layout">
+                        <!-- Tarjeta Digital de Membresía -->
+                        <article class="athlete-pass-card">
+                            <div class="pass-header">
+                                <span class="status-pill status-active" id="athlete-pass-status">• SOCIO ACTIVO</span>
+                                <span class="material-icons-outlined qr-icon">qr_code_2</span>
+                            </div>
+                            <div class="pass-body">
+                                <h3 id="athlete-pass-name">Carlos Rodríguez</h3>
+                                <p class="pass-plan" id="athlete-pass-plan">Pro Performance</p>
+                            </div>
+                            <div class="pass-footer">
+                                <div class="gauge-circle">
+                                    <svg viewBox="0 0 36 36" class="circular-chart">
+                                        <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                        <path class="circle-fill" stroke-dasharray="70, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                        <text x="18" y="20.35" class="circle-text">74</text>
+                                        <text x="18" y="25" class="circle-sub">DÍAS</text>
+                                    </svg>
+                                </div>
+                                <div class="pass-text-info">
+                                    <p><strong>Estado de tu entrenamiento</strong></p>
+                                    <p id="athlete-sessions-count">0 sesiones completadas</p>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Rutina Asignada del Día -->
+                        <article class="dashboard-card workout-card">
+                            <div class="workout-card-top">
+                                <div>
+                                    <span class="tag-day">RUTINA DE HOY</span>
+                                    <h2 id="athlete-workout-title">Hipertrofia: Pecho y Tríceps</h2>
+                                    <p class="workout-subtitle" id="athlete-workout-subtitle">Fase de volumen. Enfócate en la conexión mente-músculo y rangos de movimiento completos.</p>
+                                </div>
+                                <div class="workout-bg-icon">
+                                    <span class="material-icons-outlined">fitness_center</span>
+                                </div>
+                            </div>
+
+                            <div class="workout-progress-wrap">
+                                <div class="workout-progress-meta">
+                                    <span id="workout-progress-text">0 / 4 ejercicios completados</span>
+                                    <strong id="workout-progress-pct">0%</strong>
+                                </div>
+                                <div class="workout-progress-track">
+                                    <div class="workout-progress-fill" id="workout-progress-bar" style="width: 0%;"></div>
+                                </div>
+                            </div>
+
+                            <div class="workout-exercises-list" id="athlete-exercises-list">
+                                <!-- Renderizado dinámicamente por RoutineManager -->
+                            </div>
+
+                            <button class="btn-red btn-big-cta full-width" id="btn-start-workout">
+                                <span class="material-icons-outlined">check_circle</span>
+                                <span>FINALIZAR ENTRENAMIENTO</span>
+                            </button>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- 4. PANTALLA RUTINAS -->
+                <section id="screen-rutinas" class="content-panel">
+                    <div class="panel-header">
+                        <div>
+                            <h2>Planificador de Rutinas</h2>
+                            <p class="section-desc">Diseña y asigna programas de entrenamiento personalizados.</p>
+                        </div>
+                        <button class="btn-red" id="btn-open-routine-modal">
+                            <span class="material-icons-outlined">add</span>
+                            <span>Nueva Rutina</span>
+                        </button>
+                    </div>
+
+                    <div class="cards-grid-3" id="routines-grid-container">
+                        <article class="dashboard-card routine-card">
+                            <span class="badge-tag">HIPERTROFIA</span>
+                            <h3>Rutina de Pecho & Tríceps</h3>
+                            <p>4 Ejercicios | 45 Minutos | Intensidad Alta</p>
+                            <button class="btn-action-outline full-width">Asignar a Atleta</button>
+                        </article>
+
+                        <article class="dashboard-card routine-card">
+                            <span class="badge-tag">FUERZA</span>
+                            <h3>Cadena Posterior & Pierna</h3>
+                            <p>5 Ejercicios | 60 Minutos | Intensidad Máxima</p>
+                            <button class="btn-action-outline full-width">Asignar a Atleta</button>
+                        </article>
+
+                        <article class="dashboard-card routine-card">
+                            <span class="badge-tag">RESISTENCIA</span>
+                            <h3>Acondicionamiento Full Body</h3>
+                            <p>6 Ejercicios | 40 Minutos | Intensidad Media</p>
+                            <button class="btn-action-outline full-width">Asignar a Atleta</button>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- 5. PANTALLA EJERCICIOS -->
+                <section id="screen-ejercicios" class="content-panel">
+                    <article class="dashboard-card library-banner">
+                        <div class="banner-text">
+                            <h2>Biblioteca de Ejercicios</h2>
+                            <p>Domina tu técnica con nuestro catálogo completo de ejercicios. Filtra por grupo muscular para enfocar tu sesión.</p>
+                        </div>
+                        <div class="banner-controls">
+                            <div class="search-box">
+                                <span class="material-icons-outlined search-icon">search</span>
+                                <input type="text" placeholder="Buscar ejercicios..." id="input-search-exercises">
+                            </div>
+                            <select id="select-muscle-filter" class="dark-select">
+                                <option value="all">Todos los Músculos</option>
+                                <option value="chest">Pecho</option>
+                                <option value="back">Espalda</option>
+                                <option value="legs">Piernas</option>
+                                <option value="arms">Hombros / Brazos</option>
+                                <option value="core">Core / Abdomen</option>
+                            </select>
+                            <button class="icon-filter-btn" id="btn-reload-api" title="Actualizar Catálogo">
+                                <span class="material-icons-outlined">refresh</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <div id="exercises-grid-container" class="cards-grid-4">
+                        <!-- Carga dinámica en español mediante JS -->
+                    </div>
+                </section>
+
+                <!-- 6. PANTALLA BIOMETRÍA -->
+                <section id="screen-biometria" class="content-panel">
+                    <div class="biometrics-layout">
+                        <!-- Formulario de Registro Izquierda -->
+                        <article class="dashboard-card form-bio-card">
+                            <h2>Registro Biométrico</h2>
+                            <p class="section-desc">Actualiza las medidas corporales para mantener el historial de rendimiento al día.</p>
+
+                            <form id="form-biometrics-sub" class="bio-form">
+                                <div class="form-grid-2">
+                                    <div class="form-field">
+                                        <label for="input-peso">PESO (KG)</label>
+                                        <input type="number" step="0.1" id="input-peso" value="75.0" required>
+                                    </div>
+                                    <div class="form-field">
+                                        <label for="input-estatura">ESTATURA (CM)</label>
+                                        <input type="number" id="input-estatura" value="180" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-grid-2">
+                                    <div class="form-field">
+                                        <label for="input-cintura">CINTURA (CM)</label>
+                                        <input type="number" step="0.1" id="input-cintura" value="85.0">
+                                    </div>
+                                    <div class="form-field">
+                                        <label for="input-brazo">BRAZO (CM)</label>
+                                        <input type="number" step="0.1" id="input-brazo" value="35.0">
+                                    </div>
+                                </div>
+
+                                <div class="form-bio-footer">
+                                    <span class="last-update-text" id="bio-last-update">ⓘ Última actualización: Hace 14 días</span>
+                                    <button type="submit" class="btn-red">
+                                        <span>Guardar Registro</span>
+                                        <span class="material-icons-outlined">arrow_forward</span>
+                                    </button>
+                                </div>
+                            </form>
+                        </article>
+
+                        <!-- Indicador IMC & Gráfico Derecha -->
+                        <div class="bio-stats-column">
+                            <article class="dashboard-card imc-gauge-card">
+                                <h3>ÍNDICE DE MASA CORPORAL REAL-TIME</h3>
+                                <div class="imc-val-row">
+                                    <strong id="display-imc-val" class="imc-number">23.1</strong>
+                                    <span id="display-imc-badge" class="imc-status-badge">Normal</span>
+                                </div>
+                                <div class="spectrum-bar-container">
+                                    <div class="spectrum-gradient">
+                                        <span class="spectrum-pointer" id="imc-pointer" style="left: 45%;"></span>
+                                    </div>
+                                    <div class="spectrum-labels">
+                                        <span>BAJO</span>
+                                        <span>NORMAL</span>
+                                        <span>SOBRE</span>
+                                        <span>OBESO</span>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="dashboard-card trend-chart-card">
+                                <div class="card-top-bar">
+                                    <h3>TENDENCIA HISTÓRICA</h3>
+                                    <span class="material-icons-outlined text-muted">more_horiz</span>
+                                </div>
+                                <div class="chart-area">
+                                    <div class="chart-tooltip" id="bio-chart-tooltip">Actual: 75.0 kg</div>
+                                    <svg viewBox="0 0 300 100" class="trend-svg">
+                                        <path d="M10,80 Q75,70 150,75 T290,20" fill="none" stroke="#22d3ee" stroke-width="3"/>
+                                        <circle cx="10" cy="80" r="4" fill="#22d3ee"/>
+                                        <circle cx="75" cy="70" r="4" fill="#22d3ee"/>
+                                        <circle cx="150" cy="75" r="4" fill="#22d3ee"/>
+                                        <circle cx="290" cy="20" r="6" fill="#ef4444"/>
+                                    </svg>
+                                    <div class="chart-x-labels">
+                                        <span>MAR</span>
+                                        <span>ABR</span>
+                                        <span>MAY</span>
+                                        <span>HOY</span>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 7. PANTALLA CONFIGURACIÓN -->
+                <section id="screen-config" class="content-panel">
+                    <div class="panel-header">
+                        <div>
+                            <h2>Configuración del Sistema</h2>
+                            <p class="section-desc">Personaliza preferencias, roles de acceso y tema visual.</p>
+                        </div>
+                    </div>
+
+                    <article class="dashboard-card">
+                        <h3>Preferencias de Interfaz</h3>
+                        <div class="config-options-list">
+                            <div class="config-row">
+                                <div>
+                                    <strong>Modo de Pantalla</strong>
+                                    <p class="sub-info">Cambia entre el modo oscuro y el modo claro.</p>
+                                </div>
+                                <button class="btn-action-outline" id="btn-config-theme">Alternar Modo Claro / Oscuro</button>
+                            </div>
+                            <div class="config-row" data-admin-only="true">
+                                <div>
+                                    <strong>Modo de Persistencia</strong>
+                                    <p class="sub-info" id="config-storage-mode">Verificando conexión...</p>
+                                </div>
+                            </div>
+                            <div class="config-row" data-admin-only="true">
+                                <div>
+                                    <strong>Datos de Prueba</strong>
+                                    <p class="sub-info">Restaura los usuarios, servicios y métricas iniciales para sustentación.</p>
+                                </div>
+                                <button class="btn-action-outline" id="btn-reset-demo-data">Restablecer Datos Demo</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="dashboard-card" data-admin-only="true" style="margin-top: 1.5rem;">
+                        <div class="card-top-bar">
+                            <div>
+                                <h3>Gestión de Usuarios y Roles</h3>
+                                <p class="section-desc" style="margin-bottom: 0;">Crea cuentas nuevas y asigna o modifica el rol de cada usuario del gimnasio.</p>
+                            </div>
+                            <button class="btn-red" id="btn-config-create-user" type="button">
+                                <span class="material-icons-outlined">person_add</span>
+                                <span>Nuevo Usuario</span>
+                            </button>
+                        </div>
+
+                        <div class="table-responsive" style="margin-top: 1rem;">
+                            <table class="kinetix-table">
+                                <thead>
+                                    <tr>
+                                        <th>USUARIO</th>
+                                        <th>CORREO</th>
+                                        <th>ROL ASIGNADO</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="config-roles-tbody">
+                                    <tr>
+                                        <td colspan="3" style="text-align: center; color: var(--text-secondary); padding: 1.5rem;">
+                                            Cargando usuarios...
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </article>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- MODAL 1: GESTIÓN DE USUARIOS (CREAR / EDITAR) -->
+    <div id="user-modal" class="modal-overlay" hidden>
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="user-modal-title">Registrar Nuevo Usuario</h3>
+                <button class="close-modal-btn" id="btn-close-user-modal">
+                    <span class="material-icons-outlined">close</span>
+                </button>
+            </div>
+            <form id="form-user-modal" class="modal-body-form">
+                <input type="hidden" id="modal-user-id">
+
+                <div class="form-field">
+                    <label for="modal-user-name">NOMBRE COMPLETO</label>
+                    <input type="text" id="modal-user-name" placeholder="Ej. Mariana Montoya" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="modal-user-email">CORREO ELECTRÓNICO</label>
+                    <input type="email" id="modal-user-email" placeholder="usuario@kinetix.com" required>
+                </div>
+
+                <div class="form-field" id="modal-user-pass-group">
+                    <label for="modal-user-password">CONTRASEÑA</label>
+                    <input type="password" id="modal-user-password" placeholder="Mínimo 6 caracteres">
+                </div>
+
+                <div class="form-grid-2">
+                    <div class="form-field">
+                        <label for="modal-user-role">ROL EN EL SISTEMA</label>
+                        <select id="modal-user-role" class="dark-select">
+                            <option value="client">Atleta / Cliente</option>
+                            <option value="admin">Coach / Administrador</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="modal-user-status">ESTADO DE MEMBRESÍA</label>
+                        <select id="modal-user-status" class="dark-select">
+                            <option value="active">Activo</option>
+                            <option value="expiring">Por Vencer</option>
+                            <option value="expired">Vencido</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-grid-2">
+                    <div class="form-field">
+                        <label for="modal-user-plan">PLAN ASIGNADO</label>
+                        <select id="modal-user-plan" class="dark-select">
+                            <option value="Pro Performance">Pro Performance</option>
+                            <option value="Elite Prep">Elite Prep</option>
+                            <option value="Base Access">Base Access</option>
+                            <option value="VIP Total">VIP Total</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="modal-user-phone">TELÉFONO / WHATSAPP</label>
+                        <input type="tel" id="modal-user-phone" placeholder="+573001234567">
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-action-outline" id="btn-cancel-user-modal">Cancelar</button>
+                    <button type="submit" class="btn-red" id="btn-save-user-modal">Guardar Usuario</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 2: GESTIÓN DE SERVICIOS Y MEMBRESÍAS (CREAR / EDITAR) -->
+    <div id="service-modal" class="modal-overlay" hidden>
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="service-modal-title">Registrar Nuevo Servicio</h3>
+                <button class="close-modal-btn" id="btn-close-service-modal">
+                    <span class="material-icons-outlined">close</span>
+                </button>
+            </div>
+            <form id="form-service-modal" class="modal-body-form">
+                <input type="hidden" id="modal-service-id">
+
+                <div class="form-field">
+                    <label for="modal-service-name">NOMBRE DEL SERVICIO / PLAN</label>
+                    <input type="text" id="modal-service-name" placeholder="Ej. Plan Semestral Pro" required>
+                </div>
+
+                <div class="form-grid-2">
+                    <div class="form-field">
+                        <label for="modal-service-type">TIPO DE SERVICIO</label>
+                        <select id="modal-service-type" class="dark-select">
+                            <option value="Membresía Mensual">Membresía Mensual</option>
+                            <option value="Membresía Trimestral">Membresía Trimestral</option>
+                            <option value="Membresía Semestral">Membresía Semestral</option>
+                            <option value="Membresía Anual">Membresía Anual</option>
+                            <option value="Servicio Individual">Servicio Individual</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="modal-service-price">PRECIO ($ COP)</label>
+                        <input type="number" step="1000" id="modal-service-price" placeholder="95000" required>
+                    </div>
+                </div>
+
+                <div class="form-grid-2">
+                    <div class="form-field">
+                        <label for="modal-service-period">DURACIÓN / PERIODO</label>
+                        <input type="text" id="modal-service-period" placeholder="Ej. 30 Días" value="30 Días" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="modal-service-status">ESTADO</label>
+                        <select id="modal-service-status" class="dark-select">
+                            <option value="activo">Activo</option>
+                            <option value="inactivo">Inactivo</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-field">
+                    <label for="modal-service-desc">DESCRIPCIÓN Y BENEFICIOS</label>
+                    <textarea id="modal-service-desc" rows="3" class="dark-textarea" placeholder="Describe los beneficios incluidos en este plan..."></textarea>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-action-outline" id="btn-cancel-service-modal">Cancelar</button>
+                    <button type="submit" class="btn-red" id="btn-save-service-modal">Guardar Servicio</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 3: REGISTRO RÁPIDO DE PAGOS -->
+    <div id="payment-modal" class="modal-overlay" hidden>
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Registrar Pago</h3>
+                <button class="close-modal-btn" id="btn-close-modal">
+                    <span class="material-icons-outlined">close</span>
+                </button>
+            </div>
+            <form id="form-register-payment" class="modal-body-form">
+                <div class="form-field">
+                    <label for="modal-client-select">SELECCIONAR ATLETA</label>
+                    <select id="modal-client-select" class="dark-select" required>
+                        <option value="">-- Seleccione un Atleta --</option>
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label for="modal-amount">MONTO PAGO ($ COP)</label>
+                    <input type="number" step="1000" id="modal-amount" value="95000" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="modal-plan">PLAN SUSCRITO</label>
+                    <select id="modal-plan" class="dark-select">
+                        <option value="Pro Performance">Pro Performance (Mensual)</option>
+                        <option value="Elite Prep">Elite Prep (Trimestral)</option>
+                        <option value="Base Access">Base Access (Mensual)</option>
+                    </select>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-action-outline" id="btn-cancel-modal">Cancelar</button>
+                    <button type="submit" class="btn-red">Confirmar Pago</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 4: NUEVA RUTINA -->
+    <div id="routine-modal" class="modal-overlay" hidden>
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Crear Nueva Rutina</h3>
+                <button class="close-modal-btn" id="btn-close-routine-modal" type="button">
+                    <span class="material-icons-outlined">close</span>
+                </button>
+            </div>
+            <form id="form-routine-modal" class="modal-body-form">
+                <div class="form-field">
+                    <label for="modal-routine-name">NOMBRE DE LA RUTINA</label>
+                    <input type="text" id="modal-routine-name" placeholder="Ej. Hipertrofia Espalda y Bíceps" required>
+                </div>
+
+                <div class="form-grid-2">
+                    <div class="form-field">
+                        <label for="modal-routine-tag">OBJETIVO / CATEGORÍA</label>
+                        <select id="modal-routine-tag" class="dark-select">
+                            <option value="HIPERTROFIA">HIPERTROFIA</option>
+                            <option value="FUERZA">FUERZA</option>
+                            <option value="RESISTENCIA">RESISTENCIA</option>
+                            <option value="FUNCIONAL">FUNCIONAL</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="modal-routine-intensity">INTENSIDAD</label>
+                        <select id="modal-routine-intensity" class="dark-select">
+                            <option value="Alta">Alta</option>
+                            <option value="Máxima">Máxima</option>
+                            <option value="Media">Media</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-grid-2">
+                    <div class="form-field">
+                        <label for="modal-routine-exercises">CANTIDAD DE EJERCICIOS</label>
+                        <input type="number" min="1" max="20" id="modal-routine-exercises" value="4" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="modal-routine-duration">DURACIÓN (MINUTOS)</label>
+                        <input type="number" min="10" max="180" id="modal-routine-duration" value="45" required>
+                    </div>
+                </div>
+
+                <div class="form-field">
+                    <label>EJERCICIOS DEL CATÁLOGO (OPCIONAL)</label>
+                    <div id="modal-routine-exercises-picker" class="exercise-picker-list">
+                        <!-- Cargado dinámicamente desde el catálogo -->
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-action-outline" id="btn-cancel-routine-modal">Cancelar</button>
+                    <button type="submit" class="btn-red">Guardar Rutina</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 5: ASIGNAR RUTINA A ATLETA -->
+    <div id="assign-routine-modal" class="modal-overlay" hidden>
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Asignar Rutina a Atleta</h3>
+                <button class="close-modal-btn" id="btn-close-assign-modal" type="button">
+                    <span class="material-icons-outlined">close</span>
+                </button>
+            </div>
+            <form id="form-assign-routine" class="modal-body-form">
+                <input type="hidden" id="assign-routine-id">
+                <p id="assign-routine-label" class="section-desc" style="margin-bottom: 1rem;"></p>
+
+                <div class="form-field">
+                    <label for="assign-athlete-select">SELECCIONAR ATLETA</label>
+                    <select id="assign-athlete-select" class="dark-select" required>
+                        <option value="">-- Seleccione un Atleta --</option>
+                    </select>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-action-outline" id="btn-cancel-assign-modal">Cancelar</button>
+                    <button type="submit" class="btn-red">Confirmar Asignación</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Script principal de interacción con arquitectura POO -->
+    <script src="app.js"></script>
+</body>
+</html>

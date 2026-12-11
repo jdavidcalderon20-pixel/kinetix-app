@@ -1,0 +1,473 @@
+{
+  "users": [
+    {
+      "id": "usr-001",
+      "name": "Coach Alex",
+      "email": "alex@kinetix.com",
+      "passwordHash": "ef797c8118f02dfb649607dd5d3f8c7623048c9c063d532cc95c5ed7a898a64f",
+      "role": "admin",
+      "status": "active",
+      "phone": "+573000000000",
+      "createdAt": "2026-01-10T10:00:00.000Z"
+    },
+    {
+      "id": "usr-002",
+      "name": "Mariana Montoya López",
+      "email": "cazyseon2325@gmail.com",
+      "passwordHash": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+      "role": "admin",
+      "status": "active",
+      "plan": "Coach / Admin",
+      "phone": "3103928252",
+      "createdAt": "2026-09-13T22:15:00.000Z"
+    },
+    {
+      "id": "usr-003",
+      "name": "María Gómez",
+      "email": "maria.g@kinetix.com",
+      "passwordHash": "ef797c8118f02dfb649607dd5d3f8c7623048c9c063d532cc95c5ed7a898a64f",
+      "role": "client",
+      "status": "expired",
+      "plan": "Elite Prep",
+      "phone": "+573009876543",
+      "createdAt": "2026-02-15T09:15:00.000Z"
+    },
+    {
+      "id": "usr-004",
+      "name": "Juan Pérez",
+      "email": "juan.p@kinetix.com",
+      "passwordHash": "ef797c8118f02dfb649607dd5d3f8c7623048c9c063d532cc95c5ed7a898a64f",
+      "role": "client",
+      "status": "expiring",
+      "plan": "Base Access",
+      "phone": "+573005554433",
+      "createdAt": "2026-03-01T11:20:00.000Z"
+    },
+    {
+      "id": "usr-005",
+      "name": "Laura Fernández",
+      "email": "laura.f@kinetix.com",
+      "passwordHash": "008c70392e3abfbd0fa47bbc2ed96aa99bd49e159727fcba0f2e6abeb3a9d601",
+      "role": "client",
+      "status": "active",
+      "plan": "Pro Performance",
+      "phone": "+573000000000",
+      "createdAt": "2026-08-30T21:23:07.429Z"
+    },
+    {
+      "id": "usr-006",
+      "name": "Carlos Rodríguez",
+      "email": "carlos.r@kinetix.com",
+      "passwordHash": "ef797c8118f02dfb649607dd5d3f8c7623048c9c063d532cc95c5ed7a898a64f",
+      "role": "client",
+      "status": "active",
+      "plan": "Pro Performance",
+      "phone": "+573001234567",
+      "createdAt": "2026-02-01T14:30:00.000Z"
+    }
+  ],
+  "services": [
+    {
+      "id": "srv-001",
+      "name": "Pro Performance",
+      "type": "Membresía Mensual",
+      "price": 95000,
+      "period": "30 Días",
+      "description": "Acceso ilimitado a zona de pesas, cardio y clases grupales guiadas.",
+      "status": "activo",
+      "createdAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "srv-002",
+      "name": "Elite Prep",
+      "type": "Membresía Trimestral",
+      "price": 250000,
+      "period": "90 Días",
+      "description": "Plan de entrenamiento personalizado con seguimiento biométrico mensual.",
+      "status": "activo",
+      "createdAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "srv-003",
+      "name": "Base Access",
+      "type": "Pase Mensual Básico",
+      "price": 65000,
+      "period": "30 Días",
+      "description": "Acceso a máquinas de fuerza y área de cardio en horario valle.",
+      "status": "activo",
+      "createdAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "srv-004",
+      "name": "Sesión Personalizada Coach",
+      "type": "Servicio Individual",
+      "price": 40000,
+      "period": "Por Sesión",
+      "description": "1 hora de entrenamiento 1 a 1 con evaluación de técnica y postura.",
+      "status": "activo",
+      "createdAt": "2026-01-05T00:00:00.000Z"
+    },
+    {
+      "id": "srv-005",
+      "name": "Plan Semestral VIP",
+      "type": "Membresía Semestral",
+      "price": 480000,
+      "period": "180 Días",
+      "description": "Acceso total 24/7 con seguimiento y lockers incluidos.",
+      "status": "activo",
+      "createdAt": "2026-08-30T21:22:47.238Z"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-001",
+      "name": "Press de Banca con Barra",
+      "muscle": "chest",
+      "desc": "Ejercicio multiarticular para desarrollo integral de pecho.",
+      "tags": "• BARRA • FUERZA",
+      "category": "PECHO",
+      "level": "Intermedio",
+      "bg": "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=600&q=80",
+      "createdAt": "2026-01-10T00:00:00.000Z"
+    },
+    {
+      "id": "ex-002",
+      "name": "Dominadas Pronadas",
+      "muscle": "back",
+      "desc": "Ejercicio fundamental con peso corporal para amplitud dorsal.",
+      "tags": "• PESO CORPORAL • HIPERTROFIA",
+      "category": "ESPALDA",
+      "level": "Avanzado",
+      "bg": "https://images.unsplash.com/photo-1605296867304-46d5465a13f1?auto=format&fit=crop&w=600&q=80",
+      "createdAt": "2026-01-10T00:00:00.000Z"
+    },
+    {
+      "id": "ex-003",
+      "name": "Sentadilla Trasera con Barra",
+      "muscle": "legs",
+      "desc": "El ejercicio rey para construcción de piernas.",
+      "tags": "• BARRA • POTENCIA",
+      "category": "PIERNAS",
+      "level": "Intermedio",
+      "bg": "https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&w=600&q=80",
+      "createdAt": "2026-01-10T00:00:00.000Z"
+    },
+    {
+      "id": "ex-004",
+      "name": "Press Militar con Mancuernas",
+      "muscle": "arms",
+      "desc": "Construye masa muscular y estabilidad en hombros.",
+      "tags": "• MANCUERNAS • FUERZA",
+      "category": "HOMBROS / BRAZOS",
+      "level": "Principiante",
+      "bg": "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=600&q=80",
+      "createdAt": "2026-01-10T00:00:00.000Z"
+    },
+    {
+      "id": "ex-005",
+      "name": "Press Inclinado con Mancuernas",
+      "muscle": "chest",
+      "desc": "Enfocado en la porción clavicular del pectoral superior con rango completo.",
+      "tags": "• MANCUERNAS • HIPERTROFIA",
+      "category": "PECHO",
+      "level": "Intermedio",
+      "bg": "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=600&q=80",
+      "createdAt": "2026-01-10T00:00:00.000Z"
+    },
+    {
+      "id": "ex-006",
+      "name": "Aperturas con Mancuernas",
+      "muscle": "chest",
+      "desc": "Aislamiento pectoral controlado para elongación de fibras musculares.",
+      "tags": "• MANCUERNAS • AISLAMIENTO",
+      "category": "PECHO",
+      "level": "Principiante",
+      "bg": "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=600&q=80",
+      "createdAt": "2026-01-10T00:00:00.000Z"
+    },
+    {
+      "id": "ex-007",
+      "name": "Remo con Barra",
+      "muscle": "back",
+      "desc": "Tracción horizontal clave para densidad de espalda media y romboides.",
+      "tags": "• BARRA • FUERZA",
+      "category": "ESPALDA",
+      "level": "Intermedio",
+      "bg": "https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?auto=format&fit=crop&w=600&q=80",
+      "createdAt": "2026-01-10T00:00:00.000Z"
+    },
+    {
+      "id": "ex-008",
+      "name": "Jalón al Pecho en Polea",
+      "muscle": "back",
+      "desc": "Tracción vertical controlada ideal para progresar hacia dominadas.",
+      "tags": "• POLEA • HIPERTROFIA",
+      "category": "ESPALDA",
+      "level": "Principiante",
+      "bg": "https://images.unsplash.com/photo-1598971639058-fab3c3109a00?auto=format&fit=crop&w=600&q=80",
+      "createdAt": "2026-01-10T00:00:00.000Z"
+    },
+    {
+      "id": "ex-009",
+      "name": "Peso Muerto Rumano",
+      "muscle": "legs",
+      "desc": "Bisagra de cadera enfocada en isquiotibiales, glúteos y cadena posterior.",
+      "tags": "• BARRA • CADENA POSTERIOR",
+      "category": "PIERNAS",
+      "level": "Intermedio",
+      "bg": "https://images.unsplash.com/photo-1517963879433-6ad2b056d712?auto=format&fit=crop&w=600&q=80",
+      "createdAt": "2026-01-10T00:00:00.000Z"
+    },
+    {
+      "id": "ex-010",
+      "name": "Prensa de Piernas 45°",
+      "muscle": "legs",
+      "desc": "Empuje guiado de tren inferior seguro para sobrecarga progresiva en cuádriceps.",
+      "tags": "• MÁQUINA • HIPERTROFIA",
+      "category": "PIERNAS",
+      "level": "Principiante",
+      "bg": "https://images.unsplash.com/photo-1434608519344-49d77a699e1d?auto=format&fit=crop&w=600&q=80",
+      "createdAt": "2026-01-10T00:00:00.000Z"
+    },
+    {
+      "id": "ex-011",
+      "name": "Curl de Bíceps con Barra & Extensión Tríceps",
+      "muscle": "arms",
+      "desc": "Trabajo combinado de flexión y extensión de codo para desarrollo de brazos.",
+      "tags": "• BARRA / POLEA • BRAZOS",
+      "category": "HOMBROS / BRAZOS",
+      "level": "Principiante",
+      "bg": "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=600&q=80",
+      "createdAt": "2026-01-10T00:00:00.000Z"
+    },
+    {
+      "id": "ex-012",
+      "name": "Plancha Isométrica Abdominal",
+      "muscle": "core",
+      "desc": "Estabilidad central anti-extensión para fortalecer abdomen profundo y zona lumbar.",
+      "tags": "• PESO CORPORAL • CORE",
+      "category": "CORE",
+      "level": "Principiante",
+      "bg": "https://images.unsplash.com/photo-1566241142559-40e1dab266c6?auto=format&fit=crop&w=600&q=80",
+      "createdAt": "2026-01-10T00:00:00.000Z"
+    }
+  ],
+  "tokens": {
+    "kntx_token_9c133a25c0229498efdb40004f7c653e": {
+      "userId": "usr-001",
+      "email": "alex@kinetix.com",
+      "role": "admin",
+      "createdAt": "2026-09-13T22:19:09.919Z"
+    },
+    "kntx_token_e4f0f08f8b570c788e603dc9b6e626e6": {
+      "userId": "usr-001",
+      "email": "alex@kinetix.com",
+      "role": "admin",
+      "createdAt": "2026-09-13T22:19:16.162Z"
+    },
+    "kntx_token_78158aa93aa486ab8bd50e942779af3e": {
+      "userId": "usr-001",
+      "email": "alex@kinetix.com",
+      "role": "admin",
+      "createdAt": "2026-09-13T22:24:11.190Z"
+    },
+    "kntx_token_1622b2bbec832fe5729d5502fdbbc8cc": {
+      "userId": "usr-001",
+      "email": "alex@kinetix.com",
+      "role": "admin",
+      "createdAt": "2026-09-13T22:24:13.694Z"
+    },
+    "kntx_token_4bdc16ca4bbe7d6a2f88e6038ad36ef8": {
+      "userId": "usr-001",
+      "email": "alex@kinetix.com",
+      "role": "admin",
+      "createdAt": "2026-09-13T22:24:44.006Z"
+    },
+    "kntx_token_5dfac0ecb52a7b27a08ec0ba5632075f": {
+      "userId": "usr-001",
+      "email": "alex@kinetix.com",
+      "role": "admin",
+      "createdAt": "2026-09-13T22:24:57.990Z"
+    },
+    "kntx_token_93443b38610ab4ab1f8eae852cf92d3b": {
+      "userId": "usr-001",
+      "email": "alex@kinetix.com",
+      "role": "admin",
+      "createdAt": "2026-09-13T22:39:57.725Z"
+    },
+    "kntx_token_e80904d1b58883376fb75326a561c19a": {
+      "userId": "usr-001",
+      "email": "alex@kinetix.com",
+      "role": "admin",
+      "createdAt": "2026-09-13T22:42:06.230Z"
+    },
+    "kntx_token_630a3783fffeabc84654f8a3162b931f": {
+      "userId": "usr-001",
+      "email": "alex@kinetix.com",
+      "role": "admin",
+      "createdAt": "2026-09-13T22:42:13.639Z"
+    },
+    "kntx_token_4b8c609236c7f409ecc90b1612ab429b": {
+      "userId": "usr-001",
+      "email": "alex@kinetix.com",
+      "role": "admin",
+      "createdAt": "2026-09-13T22:42:17.691Z"
+    },
+    "kntx_token_6523469b6627cd04ab4d5e0400f2b56d": {
+      "userId": "usr-001",
+      "email": "alex@kinetix.com",
+      "role": "admin",
+      "createdAt": "2026-09-13T22:44:17.837Z"
+    },
+    "kntx_token_049ebe7a33093ee28f49936af3a34f75": {
+      "userId": "usr-001",
+      "email": "alex@kinetix.com",
+      "role": "admin",
+      "createdAt": "2026-11-15T21:46:21.037Z"
+    },
+    "kntx_token_d1892d1c0b63338e82f8e5ab4212192c": {
+      "userId": "usr-001",
+      "email": "alex@kinetix.com",
+      "role": "admin",
+      "createdAt": "2026-11-15T21:46:39.404Z"
+    },
+    "kntx_token_50ba5673662012eeb7192890ce0cb713": {
+      "userId": "usr-001",
+      "email": "alex@kinetix.com",
+      "role": "admin",
+      "createdAt": "2026-12-10T01:52:21.165Z"
+    },
+    "kntx_token_627bbb340649884e4427bd04877a7e70": {
+      "userId": "usr-001",
+      "email": "alex@kinetix.com",
+      "role": "admin",
+      "createdAt": "2026-12-10T01:52:22.268Z"
+    },
+    "kntx_token_a333327ed5dbf2baf7aeb54e544f697b": {
+      "userId": "usr-001",
+      "email": "alex@kinetix.com",
+      "role": "admin",
+      "createdAt": "2026-12-10T01:57:49.002Z"
+    },
+    "kntx_token_f8ff3017b5e8dbcfdd1db10c87445e56": {
+      "userId": "usr-001",
+      "email": "alex@kinetix.com",
+      "role": "admin",
+      "createdAt": "2026-12-10T01:57:50.249Z"
+    },
+    "kntx_token_35b27c17032d85678fc46fd3870b567d": {
+      "userId": "usr-001",
+      "email": "alex@kinetix.com",
+      "role": "admin",
+      "createdAt": "2026-12-10T02:02:30.014Z"
+    },
+    "kntx_token_f027766326b058a02dc94e1e4ad0059f": {
+      "userId": "usr-001",
+      "email": "alex@kinetix.com",
+      "role": "admin",
+      "createdAt": "2026-12-10T02:06:22.484Z"
+    },
+    "kntx_token_ce4575e8f7fab34123fe89be6a197035": {
+      "userId": "usr-001",
+      "email": "alex@kinetix.com",
+      "role": "admin",
+      "createdAt": "2026-12-10T02:21:34.370Z"
+    },
+    "kntx_token_9807b85adfec131de952f9e21eb7d7bc": {
+      "userId": "usr-001",
+      "email": "alex@kinetix.com",
+      "role": "admin",
+      "createdAt": "2026-12-10T02:21:35.230Z"
+    },
+    "kntx_token_66ce7ca6a701f42e8e024e395f178208": {
+      "userId": "usr-001",
+      "email": "alex@kinetix.com",
+      "role": "admin",
+      "createdAt": "2026-12-10T02:24:51.729Z"
+    },
+    "kntx_token_f8b48d9b5f2c313cf8d2f33a8b5acda4": {
+      "userId": "usr-001",
+      "email": "alex@kinetix.com",
+      "role": "admin",
+      "createdAt": "2026-12-10T02:24:52.759Z"
+    },
+    "kntx_token_bc8f6673a4b73293eed6970bc0b69a57": {
+      "userId": "usr-001",
+      "email": "alex@kinetix.com",
+      "role": "admin",
+      "createdAt": "2026-12-10T02:24:52.948Z"
+    },
+    "kntx_token_26994c420615cd00eadf211e70b6ba98": {
+      "userId": "usr-002",
+      "email": "cazyseon2325@gmail.com",
+      "role": "admin",
+      "createdAt": "2026-12-10T02:24:52.960Z"
+    },
+    "kntx_token_3ff9e462e972db3bce7c8cfbdb2ceab9": {
+      "userId": "usr-006",
+      "email": "carlos.r@kinetix.com",
+      "role": "client",
+      "createdAt": "2026-12-10T02:24:52.964Z"
+    },
+    "kntx_token_3512e33f4c78455992db08b2bf868c74": {
+      "userId": "usr-003",
+      "email": "maria.g@kinetix.com",
+      "role": "client",
+      "createdAt": "2026-12-10T02:24:52.970Z"
+    },
+    "kntx_token_4ba0cd351d36c90937d63feabba29dca": {
+      "userId": "usr-004",
+      "email": "juan.p@kinetix.com",
+      "role": "client",
+      "createdAt": "2026-12-10T02:24:52.976Z"
+    },
+    "kntx_token_e58db6a2137d9da2cbaebdfd92fa658e": {
+      "userId": "usr-001",
+      "email": "alex@kinetix.com",
+      "role": "admin",
+      "createdAt": "2026-12-10T02:28:58.861Z"
+    },
+    "kntx_token_bc6d6af5213df1ca87040ef95dae9f3f": {
+      "userId": "usr-006",
+      "email": "carlos.r@kinetix.com",
+      "role": "client",
+      "createdAt": "2026-12-10T02:29:08.090Z"
+    },
+    "kntx_token_c37647fdb5e2ae2aa96f68302adecce8": {
+      "userId": "usr-006",
+      "email": "carlos.r@kinetix.com",
+      "role": "client",
+      "createdAt": "2026-12-10T02:30:16.052Z"
+    },
+    "kntx_token_016064c85a39c3e66cb7a503c70f49ed": {
+      "userId": "usr-001",
+      "email": "alex@kinetix.com",
+      "role": "admin",
+      "createdAt": "2026-12-10T02:31:27.560Z"
+    },
+    "kntx_token_f694eef5408eb1ed3266525623502272": {
+      "userId": "usr-001",
+      "email": "alex@kinetix.com",
+      "role": "admin",
+      "createdAt": "2026-12-10T02:35:20.269Z"
+    },
+    "kntx_token_c974dc86cbb6294ecfc54d5bb692bda7": {
+      "userId": "usr-001",
+      "email": "alex@kinetix.com",
+      "role": "admin",
+      "createdAt": "2026-12-10T02:35:21.201Z"
+    },
+    "kntx_token_c62b3719598ddcef05f50f226a0f2c8b": {
+      "userId": "usr-001",
+      "email": "alex@kinetix.com",
+      "role": "admin",
+      "createdAt": "2026-12-10T02:36:58.628Z"
+    },
+    "kntx_token_26f60b94ce1465d5d468b61705227aff": {
+      "userId": "usr-001",
+      "email": "alex@kinetix.com",
+      "role": "admin",
+      "createdAt": "2026-12-10T02:49:13.823Z"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      ".firebaserc",
+      "vercel.json",
+      "netlify.toml",
+      "**/.*",
+      "**/node_modules/**",
+      "server.js",
+      "package.json",
+      "package-lock.json",
+      "test.js",
+      "test_api.js",
+      "test_full_app.js",
+      "routes/**",
+      "db/**",
+      "*.md",
+      "KINETIX_API_Postman_Collection.json"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  }
+}
